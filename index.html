@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>麥塊AI科學實驗王 3D 短片</title>
+<meta name="claude:search" content="《麥塊AI科學實驗王 1》七個單元的直式 3D 短片播放頁。左邊是直式播放器，右邊是七支影片的封面清單，可以點選單支或連續播放。深藍底、黃色按鈕，方塊風格的影片藝廊、課程宣傳片單。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:dark;--bg:#0a1730;--panel:#16294b;--line:#2b4270;--ink:#f3f7ff;--soft:#b5c5e2;--sun:#ffd83a;--ice:#7fe3f5}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:radial-gradient(1100px 640px at 18% 0,#1b3f78 0,transparent 70%),var(--bg);background-repeat:no-repeat;color:var(--ink);font:16px/1.6 "Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif;min-height:100%}
+.wrap{max-width:1180px;margin:auto;padding:18px max(16px,3vw) 40px}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:24px}
+header img{width:172px;height:auto;display:block}
+header p{margin:0;color:var(--soft);font-size:14px;text-align:right}
+main{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.stage{position:relative;aspect-ratio:9/16;border-radius:20px;overflow:hidden;background:#050c1c;box-shadow:0 0 0 1px var(--line),0 24px 60px -20px #000}
+video{width:100%;height:100%;display:block;object-fit:cover;background:#050c1c}
+button{font:inherit;color:inherit;cursor:pointer;border:0}
+:focus-visible{outline:3px solid var(--ice);outline-offset:3px}
+#big{position:absolute;inset:0;width:100%;background:none;display:grid;place-items:center}
+#big[hidden]{display:none}
+#big span{width:76px;height:76px;border-radius:50%;background:var(--sun);display:grid;place-items:center;box-shadow:0 8px 28px #0008}
+#big svg{width:34px;height:34px;margin-left:5px;fill:#0c2050}
+.nav{display:grid;grid-template-columns:48px 1fr 48px;align-items:center;gap:10px;margin-top:14px;text-align:center}
+.nav button{height:48px;border-radius:12px;background:var(--panel);font-size:22px;line-height:1}
+.nav button:hover{background:#20396a}
+#now{font-weight:700}
+#msg{min-height:1.6em;margin:8px 0 0;font-size:14px;color:var(--soft);text-align:center}
+h1{font-size:clamp(32px,4.4vw,50px);line-height:1.12;margin:0 0 8px;font-weight:900;text-wrap:balance}
+.lead{margin:0 0 22px;color:var(--soft);max-width:36em}
+.bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 16px;margin-bottom:10px}
+h2{font-size:18px;margin:0}
+label{display:flex;align-items:center;gap:8px;min-height:44px;font-size:15px;color:var(--soft);cursor:pointer}
+input{width:20px;height:20px;accent-color:var(--sun);margin:0}
+#list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.card{display:block;width:100%;padding:0;text-align:left;background:var(--panel);border-radius:14px;overflow:hidden;box-shadow:0 0 0 1px var(--line);transition:transform .15s}
+.card:hover{transform:translateY(-3px)}
+.card[aria-current=true]{box-shadow:0 0 0 3px var(--sun)}
+.card i{display:block;aspect-ratio:4/3;background-size:cover}
+.card b{display:block;padding:8px 10px 0;font-size:15px;line-height:1.35}
+.card small{display:block;padding:1px 10px 10px;font-size:13px;color:var(--soft)}
+#all{background:var(--sun);color:#0c2050;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:6px;padding:14px;font-weight:900;font-size:18px;line-height:1.3}
+#all svg{width:30px;height:30px;fill:currentColor}
+#all small{padding:0;color:#3d4668;font-weight:500}
+.info{margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
+.info h2{font-size:22px;line-height:1.35}
+.info p{margin:6px 0 0;color:var(--soft);max-width:38em}
+footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);color:var(--soft);font-size:14px}
+@media(max-width:1000px){#list{grid-template-columns:repeat(3,minmax(0,1fr))}#all{grid-column:span 2}}
+@media(max-width:760px){main{grid-template-columns:minmax(0,1fr)}.player{width:min(100%,340px);margin:auto}#list{grid-template-columns:repeat(2,minmax(0,1fr))}#all{grid-column:auto}header img{width:140px}}
+@media(prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><img src="logo.png" alt="喵星人AI遊戲國" width="480" height="134"><p>3D 單元短片</p></header>
+<main>
+<section class="player" aria-label="影片播放器">
+  <div class="stage">
+    <video id="v" playsinline preload="metadata" poster="ch01.jpg" src="ch01.mp4"></video>
+    <button id="big" aria-label="播放影片"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l16 9-16 9z"/></svg></span></button>
+  </div>
+  <div class="nav"><button id="prev" aria-label="上一支">‹</button><div id="now"></div><button id="next" aria-label="下一支">›</button></div>
+  <p id="msg" role="status"></p>
+</section>
+<section>
+  <h1>麥塊AI科學實驗王</h1>
+  <p class="lead">從 AI 識假到蓋出太陽系，孩子在麥塊裡動手做科學、寫程式。適合國小二～國中二年級。</p>
+  <div class="bar"><h2>七個單元</h2><label for="auto"><input type="checkbox" id="auto" checked>連續播放・共 5 分 04 秒</label></div>
+  <div id="list"></div>
+  <div class="info"><h2 id="t"></h2><p id="d"></p></div>
+</section>
+</main>
+<footer>立即報名《麥塊AI科學實驗王》：追蹤喵星人AI遊戲國，留言＋1。</footer>
+</div>
+<script>
+{
+const U=[
+ ['AI科學名偵探','爆紅影片，竟然是 AI 造假？','蒐集公園、豪宅和披薩店的線索，貼上案件板，再用「橫向閱讀」查出真相。',42,34],
+ ['人工智慧第一夜','天快黑了，教 AI 一起求生！','用二元分類教 AI 認木材，派出迷你機器人伐木、蓋小屋、點亮火把。',44,58],
+ ['達文西建築工坊','告別豆腐屋，蓋出黃金圓頂！','用對稱、圓形與比例寫程式，蓋出空中花園、十層高塔和星型堡壘。',43,44],
+ ['牛頓運動定律','進麥塊飆車，秒懂三大定律！','藍冰划船看慣性、推礦車看加速度，再用史萊姆的反彈力飛越斷軌。',48,38],
+ ['瑪麗居禮科學實驗室','小豬為什麼飄上天了？','用碳、氫、氦做出氣球，再試試水下炸彈和海底不滅的火把。',43,46],
+ ['特斯拉電力奇觀','電力之父，穿越到麥塊世界！','合成信標、用函式蓋金字塔，邊走路邊召喚閃電。',43,62],
+ ['伽利略觀測塔','木星旁邊，有四顆小跟班！','做望遠鏡、算麥塊時間的 72 倍速，再一鍵蓋出整個太陽系。',41,38]];
+const $=i=>document.getElementById(i),v=$('v'),n=U.length,id=i=>'ch0'+(i+1),mm=s=>'0:'+String(s).padStart(2,'0');
+let cur=0;
+$('list').innerHTML=U.map((u,i)=>`<button class="card" data-i="${i}"><i style="background-image:url(${id(i)}.jpg);background-position:50% ${u[4]}%"></i><b>${u[0]}</b><small>單元 ${i+1}・${mm(u[3])}</small></button>`).join('')+`<button class="card" id="all"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l16 9-16 9z"/></svg>從頭連播<small>七支一次看完</small></button>`;
+const cards=[...document.querySelectorAll('.card[data-i]')];
+const play=()=>{$('big').hidden=true;v.controls=true;const p=v.play();p&&p.catch(e=>{if(e.name==='NotAllowedError'){$('big').hidden=false;v.controls=false}})};
+function show(i,go,hash=true){
+  cur=(i+n)%n;const u=U[cur];$('msg').textContent='';
+  if(!v.src.endsWith(id(cur)+'.mp4')){v.poster=id(cur)+'.jpg';v.src=id(cur)+'.mp4'}else if(go)v.currentTime=0;
+  $('now').textContent=`單元 ${cur+1}・${mm(u[3])}`;$('t').textContent=u[1];$('d').textContent=u[2];
+  cards.forEach((c,k)=>c.setAttribute('aria-current',k===cur));
+  if(hash)try{history.replaceState(null,'','#'+id(cur))}catch{}
+  if(go)play();else{$('big').hidden=false;v.controls=false}
+}
+const top_=()=>{if(matchMedia('(max-width:760px)').matches)document.querySelector('.stage').scrollIntoView({block:'start'})};
+$('list').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='all'){$('auto').checked=true;show(0,true)}else show(+b.dataset.i,true);top_()};
+$('big').onclick=play;
+$('prev').onclick=()=>show(cur-1,!v.paused);$('next').onclick=()=>show(cur+1,!v.paused);
+v.onended=()=>{if($('auto').checked&&cur<n-1)show(cur+1,true)};
+v.onerror=()=>{$('msg').textContent='影片載入失敗，請檢查網路後再點一次單元。'};
+v.onwaiting=()=>{$('msg').textContent='影片載入中…'};v.onplaying=v.oncanplay=()=>{$('msg').textContent=''};
+const route=()=>{const m=location.hash.match(/^#ch0([1-7])$/);return m?m[1]-1:0};
+addEventListener('hashchange',()=>{if(route()!==cur)show(route(),false,false)});
+show(route(),false,false);
+}
+</script>
+</body>
+</html>
