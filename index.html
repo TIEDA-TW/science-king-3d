@@ -59,7 +59,7 @@ footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);color:v
 <main>
 <section class="player" aria-label="影片播放器">
   <div class="stage">
-    <video id="v" playsinline preload="metadata" poster="ch01.jpg" src="ch01.mp4"></video>
+    <video id="v" playsinline preload="metadata" poster="ch01.jpg?v=2" src="ch01.mp4?v=2"></video>
     <button id="big" aria-label="播放影片"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l16 9-16 9z"/></svg></span></button>
   </div>
   <div class="nav"><button id="prev" aria-label="上一支">‹</button><div id="now"></div><button id="next" aria-label="下一支">›</button></div>
@@ -68,7 +68,7 @@ footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);color:v
 <section>
   <h1>麥塊AI科學實驗王</h1>
   <p class="lead">從 AI 識假到蓋出太陽系，孩子在麥塊裡動手做科學、寫程式。適合國小二～國中二年級。</p>
-  <div class="bar"><h2>七個單元</h2><label for="auto"><input type="checkbox" id="auto" checked>連續播放・共 5 分 04 秒</label></div>
+  <div class="bar"><h2>七個單元</h2><label for="auto"><input type="checkbox" id="auto" checked>連續播放・共 5 分 05 秒</label></div>
   <div id="list"></div>
   <div class="info"><h2 id="t"></h2><p id="d"></p></div>
 </section>
@@ -79,20 +79,20 @@ footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);color:v
 {
 const U=[
  ['AI科學名偵探','爆紅影片，竟然是 AI 造假？','蒐集公園、豪宅和披薩店的線索，貼上案件板，再用「橫向閱讀」查出真相。',42,34],
- ['人工智慧第一夜','天快黑了，教 AI 一起求生！','用二元分類教 AI 認木材，派出迷你機器人伐木、蓋小屋、點亮火把。',44,58],
- ['達文西建築工坊','告別豆腐屋，蓋出黃金圓頂！','用對稱、圓形與比例寫程式，蓋出空中花園、十層高塔和星型堡壘。',43,44],
+ ['人工智慧第一夜','天快黑了，教 AI 一起求生！','用二元分類教 AI 認木材，派出迷你機器人伐木、蓋小屋、點亮火把。',45,58],
+ ['達文西建築工坊','告別豆腐屋，蓋出黃金圓頂！','用對稱、圓形與比例寫程式，蓋出空中花園、十層高塔和藍色城堡。',43,44],
  ['牛頓運動定律','進麥塊飆車，秒懂三大定律！','藍冰划船看慣性、推礦車看加速度，再用史萊姆的反彈力飛越斷軌。',48,38],
  ['瑪麗居禮科學實驗室','小豬為什麼飄上天了？','用碳、氫、氦做出氣球，再試試水下炸彈和海底不滅的火把。',43,46],
  ['特斯拉電力奇觀','電力之父，穿越到麥塊世界！','合成信標、用函式蓋金字塔，邊走路邊召喚閃電。',43,62],
- ['伽利略觀測塔','木星旁邊，有四顆小跟班！','做望遠鏡、算麥塊時間的 72 倍速，再一鍵蓋出整個太陽系。',41,38]];
+ ['伽利略觀測塔','木星旁邊，有四顆小跟班！','做望遠鏡、算出麥塊時間是現實的 72 倍速，再一鍵蓋出整個太陽系。',41,38]];
 const $=i=>document.getElementById(i),v=$('v'),n=U.length,id=i=>'ch0'+(i+1),mm=s=>'0:'+String(s).padStart(2,'0');
 let cur=0;
-$('list').innerHTML=U.map((u,i)=>`<button class="card" data-i="${i}"><i style="background-image:url(${id(i)}.jpg);background-position:50% ${u[4]}%"></i><b>${u[0]}</b><small>單元 ${i+1}・${mm(u[3])}</small></button>`).join('')+`<button class="card" id="all"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l16 9-16 9z"/></svg>從頭連播<small>七支一次看完</small></button>`;
+$('list').innerHTML=U.map((u,i)=>`<button class="card" data-i="${i}"><i style="background-image:url(${id(i)}.jpg?v=2);background-position:50% ${u[4]}%"></i><b>${u[0]}</b><small>單元 ${i+1}・${mm(u[3])}</small></button>`).join('')+`<button class="card" id="all"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l16 9-16 9z"/></svg>從頭連播<small>七支一次看完</small></button>`;
 const cards=[...document.querySelectorAll('.card[data-i]')];
 const play=()=>{$('big').hidden=true;v.controls=true;const p=v.play();p&&p.catch(e=>{if(e.name==='NotAllowedError'){$('big').hidden=false;v.controls=false}})};
 function show(i,go,hash=true){
   cur=(i+n)%n;const u=U[cur];$('msg').textContent='';
-  if(!v.src.endsWith(id(cur)+'.mp4')){v.poster=id(cur)+'.jpg';v.src=id(cur)+'.mp4'}else if(go)v.currentTime=0;
+  if(!v.src.endsWith(id(cur)+'.mp4?v=2')){v.poster=id(cur)+'.jpg?v=2';v.src=id(cur)+'.mp4?v=2'}else if(go)v.currentTime=0;
   $('now').textContent=`單元 ${cur+1}・${mm(u[3])}`;$('t').textContent=u[1];$('d').textContent=u[2];
   cards.forEach((c,k)=>c.setAttribute('aria-current',k===cur));
   if(hash)try{history.replaceState(null,'','#'+id(cur))}catch{}
